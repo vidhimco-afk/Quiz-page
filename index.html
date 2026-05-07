@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BrainPop! — General Knowledge Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- CONFETTI CONTAINER -->
+  <div id="confetti-container"></div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="start-card">
+      <div class="emoji-bounce">🧠</div>
+      <h1 class="game-title">BrainPop!</h1>
+      <p class="game-sub">10 questions. General Knowledge.<br/>How smart are you really? 👀</p>
+      <div class="info-pills">
+        <span>📝 10 Questions</span>
+        <span>⏱ 20s each</span>
+        <span>🏆 Score tracked</span>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">Let's Go! 🚀</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="screen">
+    <div class="quiz-wrapper">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="progress-info">
+          <span id="q-counter">Question 1 of 10</span>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-ring">
+            <svg viewBox="0 0 44 44">
+              <circle class="timer-bg" cx="22" cy="22" r="18"/>
+              <circle class="timer-track" cx="22" cy="22" r="18" id="timer-circle"/>
+            </svg>
+            <span id="timer-text">20</span>
+          </div>
+        </div>
+        <div class="score-wrap">
+          <span class="score-label">Score</span>
+          <span id="score-display">0</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="question-card">
+        <div class="q-number" id="q-number">Q1</div>
+        <p class="q-text" id="q-text">Question goes here?</p>
+      </div>
+
+      <!-- Options -->
+      <div class="options-grid" id="options-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Next Button -->
+      <div class="next-wrap">
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()" style="display:none">
+          Next Question →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="screen">
+    <div class="result-card">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 class="result-title" id="result-title">Amazing!</h2>
+      <p class="result-score-text">You scored</p>
+      <div class="result-score" id="result-score">0 / 10</div>
+      <div class="result-bar-wrap">
+        <div class="result-bar" id="result-bar"></div>
+      </div>
+      <p class="result-message" id="result-message">Brilliant work!</p>
+      <div class="result-btns">
+        <button class="btn-start" onclick="restartQuiz()">Play Again 🔁</button>
+        <button class="btn-ghost" onclick="shareScore()">Share Score 📤</button>
+      </div>
+      <div class="answer-review" id="answer-review"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
